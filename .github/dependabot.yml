@@ -23,6 +23,12 @@ updates:
       # El resto de herramientas de desarrollo, juntas: evita conflictos en package-lock.json.
       dev-tooling:
         dependency-type: development
+        # Sin esto, compiler-cli puede caer aquí y separarse del resto de Angular (ERESOLVE en ambos PR).
+        exclude-patterns:
+          - "@angular/*"
+          - angular-eslint
+          - vitest
+          - "@vitest/*"
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
